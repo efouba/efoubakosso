@@ -1,0 +1,404 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+    
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio - Projets par Catégorie</title>
+  <style>
+    :root {
+      --primary: #f97316; /* Orange vif */
+      --light: #ffffff;
+      --dark: #333;
+      --shadow: 0 4px 20px rgba(249, 115, 22, 0.2);
+      --radius: 12px;
+      --transition: all 0.4s ease;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #fdf8f0;
+      color: var(--dark);
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0.5rem 0 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    section#projets {
+      padding: 4rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    p.center {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.7rem 1.4rem;
+      border: 2px solid var(--primary);
+      background: var(--light);
+      color: var(--primary);
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Carrousel */
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s ease;
+      padding: 1rem 0;
+    }
+
+    .project-item {
+      min-width: 280px;
+      margin: 0 12px;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .project-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .project-content {
+      padding: 1.2rem;
+    }
+
+    .project-category {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      background: rgba(249, 115, 22, 0.1);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-title {
+      margin: 0.3rem 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .project-desc {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Contrôles du carrousel */
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .carousel-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .carousel-btn:hover {
+      background: #e66000;
+      transform: scale(1.05);
+    }
+
+    .carousel-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mon Portfolio</h1>
+    <p>Développeur Fullstack & Designer Créatif</p>
+  </header>
+
+  <section id="projets">
+    <h2>Projets par Catégorie</h2>
+    <p class="center">Découvrez mes réalisations dans différentes catégories. Filtrez et naviguez avec le carrousel.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" data-category="all">Tous</button>
+      <button class="filter-btn" data-category="web">Web</button>
+      <button class="filter-btn" data-category="mobile">Mobile</button>
+      <button class="filter-btn" data-category="design">Design</button>
+      <button class="filter-btn" data-category="ia">IA & Data</button>
+    </div>
+
+    <!-- Carrousel -->
+    <div class="carousel-container">
+      <div class="carousel-track" id="carouselTrack">
+        
+        <!-- Projet 1 -->
+        <div class="project-item" data-category="web">
+          <img src="https://placehold.co/300x180/f97316/white?text=Site+E-commerce" alt="E-commerce">
+          <div class="project-content">
+            <div class="project-category">Web</div>
+            <h3 class="project-title">Plateforme E-commerce</h3>
+            <p class="project-desc">Un site React + Node.js avec panier, authentification et paiement Stripe.</p>
+          </div>
+        </div>
+
+        <!-- Projet 2 -->
+        <div class="project-item" data-category="mobile">
+          <img src="https://placehold.co/300x180/f97316/white?text=App+Fitness" alt="Fitness App">
+          <div class="project-content">
+            <div class="project-category">Mobile</div>
+            <h3 class="project-title">App Fitness Tracker</h3>
+            <p class="project-desc">Application React Native avec suivi d'entraînements, calendrier et statistiques.</p>
+          </div>
+        </div>
+
+        <!-- Projet 3 -->
+        <div class="project-item" data-category="design">
+          <img src="https://placehold.co/300x180/f97316/white?text=UI+Dashboard" alt="Dashboard">
+          <div class="project-content">
+            <div class="project-category">Design</div>
+            <h3 class="project-title">Dashboard SaaS</h3>
+            <p class="project-desc">Design Figma pour une application B2B moderne avec tableaux de bord.</p>
+          </div>
+        </div>
+
+        <!-- Projet 4 -->
+        <div class="project-item" data-category="ia">
+          <img src="https://placehold.co/300x180/f97316/white?text=Chatbot+IA" alt="Chatbot">
+          <div class="project-content">
+            <div class="project-category">IA & Data</div>
+            <h3 class="project-title">Chatbot Prédictif</h3>
+            <p class="project-desc">Modèle NLP avec Python, TensorFlow et intégration API.</p>
+          </div>
+        </div>
+
+        <!-- Projet 5 -->
+        <div class="project-item" data-category="web">
+          <img src="https://placehold.co/300x180/f97316/white?text=Blog+CMS" alt="Blog">
+          <div class="project-content">
+            <div class="project-category">Web</div>
+            <h3 class="project-title">Blog avec CMS</h3>
+            <p class="project-desc">Site statique avec Strapi, Gatsby et déploiement Netlify.</p>
+          </div>
+        </div>
+
+        <!-- Projet 6 -->
+        <div class="project-item" data-category="design">
+          <img src="https://placehold.co/300x180/f97316/white?text=App+Finance" alt="Finance">
+          <div class="project-content">
+            <div class="project-category">Design</div>
+            <h3 class="project-title">Interface Finance</h3>
+            <p class="project-desc">UI/UX pour une app de gestion budgétaire avec dark mode.</p>
+          </div>
+        </div>
+
+        <!-- Projet 7 -->
+        <div class="project-item" data-category="mobile">
+          <img src="https://placehold.co/300x180/f97316/white?text=App+Social" alt="Social App">
+          <div class="project-content">
+            <div class="project-category">Mobile</div>
+            <h3 class="project-title">Réseau Social Étudiant</h3>
+            <p class="project-desc">Application Flutter avec chat en temps réel et géolocalisation.</p>
+          </div>
+        </div>
+
+        <!-- Projet 8 -->
+        <div class="project-item" data-category="ia">
+          <img src="https://placehold.co/300x180/f97316/white?text=Analyse+Données" alt="Data">
+          <div class="project-content">
+            <div class="project-category">IA & Data</div>
+            <h3 class="project-title">Analyse Prédictive Ventes</h3>
+            <p class="project-desc">Prévisions avec machine learning (scikit-learn) et visualisation Dash.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Contrôles -->
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevBtn">&lt;</button>
+      <button class="carousel-btn" id="nextBtn">&gt;</button>
+    </div>
+  </section>
+
+  <script>
+    // Filtres par catégorie
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const category = button.getAttribute('data-category');
+        const items = document.querySelectorAll('.project-item');
+
+        // Cacher tous les éléments
+        items.forEach(item => {
+          item.style.display = 'none';
+          item.classList.remove('visible');
+        });
+
+        // Afficher ceux de la catégorie
+        setTimeout(() => {
+          items.forEach(item => {
+            if (category === 'all' || item.getAttribute('data-category') === category) {
+              item.style.display = 'block';
+              // Animation d'apparition différée
+              setTimeout(() => {
+                item.classList.add('visible');
+              }, 50);
+            }
+          });
+        }, 100);
+      });
+    });
+
+    // Carrousel
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const items = document.querySelectorAll('.project-item');
+    
+    const itemWidth = 280 + 24; // largeur + margin
+    let currentIndex = 0;
+    const visibleCount = Math.floor(track.parentElement.clientWidth / itemWidth);
+    const totalItems = items.length;
+    const maxIndex = totalItems - visibleCount;
+
+    function updateCarrousel() {
+      track.style.transform = `translateX(${-currentIndex * itemWidth}px)`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex >= maxIndex;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < maxIndex) {
+        currentIndex++;
+        updateCarrousel();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateCarrousel();
+      }
+    });
+
+    // Initialiser
+    window.addEventListener('load', updateCarrousel);
+    window.addEventListener('resize', () => {
+      const newVisibleCount = Math.floor(track.parentElement.clientWidth / itemWidth);
+      const newMaxIndex = totalItems - newVisibleCount;
+      if (currentIndex > newMaxIndex) {
+        currentIndex = Math.max(0, newMaxIndex);
+      }
+      updateCarrousel();
+    });
+
+    // Afficher tous les projets au départ
+    document.querySelector('[data-category="all"]').click();
+  </script>
+</body>
+</html>
+
+
+    
+              <script>
+                              
+              </script>
+                        </body>
+                        </html>
+                    
